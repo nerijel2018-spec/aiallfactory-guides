@@ -152,7 +152,41 @@ const IG = "https://www.instagram.com/ai.allfactory/";
 /* ---------- 가이드 데이터 ---------- */
 const GUIDES = [
 {
-  id:"claude-code-mcp-5", hot:true, isNew:true,
+  id:"google-free-ai-5", hot:true, isNew:true,
+  title:"구글 무료 AI 툴 5개",
+  tools:["Google","Gemini"], topics:["무료 AI","구글"],
+  excerpt:"Gemini Notebook · AI Studio · Stitch · Pomelli · Antigravity. 구글이 무료로 풀어 둔 AI 툴 5개와 바로 들어가는 링크.",
+  date:"2026-11-29", min:4, keyword:"구글",
+  intro:"<b>유료 AI 구독, 다 필요하세요?</b> <u>구글은 꽤 쓸 만한 AI 툴을 무료로 열어 두었어요.</u> 2026년 11월 29일에 공식 페이지로 직접 확인한 5개만 골랐어요. 무료 사용량에는 한도가 있어요.",
+  prompt:{title:"바로 들어가는 링크", text:"Gemini Notebook(구 NotebookLM): https://notebooklm.google.com\nGoogle AI Studio: https://aistudio.google.com\nStitch: https://stitch.withgoogle.com\nPomelli: https://labs.google.com/pomelli\nAntigravity: https://antigravity.google"},
+  sections:[
+    {h:"한눈에 보기", html:`
+      <table class="tbl"><tr><th>#</th><th>툴</th><th>하는 일</th></tr>
+      <tr><td>1</td><td><code class="i">Gemini Notebook</code></td><td>PDF·링크·영상을 넣으면 요약, 오디오·영상 요약까지 (구 NotebookLM)</td></tr>
+      <tr><td>2</td><td><code class="i">AI Studio</code></td><td>말로 설명하면 앱을 만들어 주는 빌드 모드</td></tr>
+      <tr><td>3</td><td><code class="i">Stitch</code></td><td>말이나 스케치로 앱 화면 디자인 생성, Figma·코드로 내보내기</td></tr>
+      <tr><td>4</td><td><code class="i">Pomelli</code></td><td>웹사이트 주소만 넣으면 브랜드 맞춤 광고·SNS 이미지 생성</td></tr>
+      <tr><td>5</td><td><code class="i">Antigravity</code></td><td>개인 무료($0/월) AI 코딩 에이전트</td></tr></table>`},
+    {h:"Gemini Notebook — 자료 요약", html:`
+      <p>원래 NotebookLM이던 서비스가 2026년 7월에 Gemini Notebook으로 이름이 바뀌었어요. 자료를 올리면 출처를 달아 요약해 주고, 팟캐스트 같은 오디오 요약도 만들어요. 개인은 무료로 시작할 수 있어요.</p>`},
+    {h:"AI Studio — 말로 앱 만들기", html:`
+      <p>Build 메뉴에서 만들고 싶은 앱을 설명하면 코드와 미리보기가 바로 나와요. 무료 할당량으로 시작하고, 다 쓰면 내 API 키를 넣어 이어서 쓸 수 있어요.</p>`},
+    {h:"Stitch — 앱 화면 디자인", html:`
+      <p>Google Labs의 디자인 도구예요. "다크모드 쇼핑 앱"처럼 말하면 화면을 그려 주고, Figma나 코드로 내보낼 수 있어요. 무료지만 월 생성 횟수 한도가 있어요.</p>`},
+    {h:"Pomelli — 광고 이미지", html:`
+      <p>내 사이트 주소를 넣으면 로고·색·말투를 분석해서 브랜드에 맞는 광고·SNS 이미지를 만들어요. 공개 베타라 무료이고, 아직 영어 위주예요.</p>`},
+    {h:"Antigravity — 무료 코딩 에이전트", html:`
+      <p>구글의 AI 코딩 도구예요. 개인 요금제는 월 $0이고, 무료 사용량은 매주 다시 채워져요.</p>`},
+    {h:"주의할 점", html:`
+      <ul><li>무료 사용량·제공 국가는 자주 바뀌어요. 쓰기 전에 각 사이트에서 확인하세요.</li>
+      <li>업로드한 자료가 서비스 개선에 쓰일 수 있는 툴도 있어요. 민감한 자료는 올리지 마세요.</li>
+      <li>Opal은 2026년 11월 17일에 종료되어 이번 목록에서 뺐어요.</li></ul>`}
+  ],
+  sources:["blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook","ai.google.dev/gemini-api/docs/aistudio-build-mode","stitch.withgoogle.com","support.google.com/labs/answer/16715058","antigravity.google/pricing","developers.google.com/opal/faq"]
+},
+
+{
+  id:"claude-code-mcp-5", hot:true, isNew:false,
   title:"클로드 코드 필수 MCP 5개 연결하기",
   tools:["Claude Code","MCP"], topics:["클로드 코드","MCP"],
   excerpt:"Context7 · Playwright · GitHub · Notion · Figma. 명령어 한 줄로 클로드 코드에 연결하는 필수 MCP 5개.",
