@@ -152,7 +152,40 @@ const IG = "https://www.instagram.com/ai.allfactory/";
 /* ---------- 가이드 데이터 ---------- */
 const GUIDES = [
 {
-  id:"google-free-ai-5", hot:true, isNew:true,
+  id:"github-repo-tools-5", hot:true, isNew:true,
+  title:"깃허브 레포 한눈에 보는 툴 5개",
+  tools:["GitHub","Claude"], topics:["깃허브","레포 분석"],
+  excerpt:"DeepWiki · GitDiagram · Gitingest · GitMCP · Repomix. 주소 한 단어만 바꾸면 남의 레포 구조를 바로 파악하는 무료 툴 5개.",
+  date:"2026-11-30", min:4, keyword:"깃허브",
+  intro:"<b>남의 깃허브 레포, 파일 하나하나 열어 보고 계세요?</b> <u>주소 한 단어만 바꾸면 설명서·구조 그림·AI용 텍스트가 바로 나와요.</u> 2026년 11월 30일에 공식 페이지와 깃허브에서 직접 확인한 5개예요. 모두 공개 레포는 무료로 쓸 수 있어요.",
+  prompt:{title:"주소 바꾸는 법 (owner/repo 자리에 레포 주소)", text:"DeepWiki: https://deepwiki.com/owner/repo  (github.com → deepwiki.com)\nGitDiagram: https://gitdiagram.com/owner/repo  (hub → diagram)\nGitingest: https://gitingest.com/owner/repo  (hub → ingest)\nGitMCP: https://gitmcp.io/owner/repo  (github.com → gitmcp.io, MCP 서버 주소로 등록)\nRepomix: npx repomix --remote owner/repo"},
+  sections:[
+    {h:"한눈에 보기", html:`
+      <table class="tbl"><tr><th>#</th><th>툴</th><th>하는 일</th></tr>
+      <tr><td>1</td><td><code class="i">DeepWiki</code></td><td>레포 설명서를 자동으로 만들고, 레포에 대해 질문할 수 있는 챗봇</td></tr>
+      <tr><td>2</td><td><code class="i">GitDiagram</code></td><td>레포 구조를 클릭할 수 있는 그림(다이어그램)으로</td></tr>
+      <tr><td>3</td><td><code class="i">Gitingest</code></td><td>레포 전체를 AI에 붙여넣기 좋은 텍스트 한 덩어리로</td></tr>
+      <tr><td>4</td><td><code class="i">GitMCP</code></td><td>레포를 클로드 같은 AI에 MCP로 연결해 최신 문서를 보고 답하게</td></tr>
+      <tr><td>5</td><td><code class="i">Repomix</code></td><td>명령어 한 줄로 레포 전체를 파일 하나로 묶기</td></tr></table>`},
+    {h:"DeepWiki — 설명서 + 챗봇", html:`
+      <p>Devin을 만든 Cognition이 내놓은 무료 서비스예요. 주소의 github.com을 deepwiki.com으로 바꾸면 레포 개요·구조 설명 페이지가 열리고, "이 레포 로그인 어떻게 돼?"처럼 질문할 수 있어요. 공개 레포는 무료, 비공개 레포는 Devin 계정이 필요해요.</p>`},
+    {h:"GitDiagram — 구조 그림", html:`
+      <p>주소에서 hub를 diagram으로 바꾸면 레포 구조가 그림으로 나와요. 그림의 상자를 누르면 해당 파일로 이동해요. MIT 라이선스 오픈소스예요.</p>`},
+    {h:"Gitingest — AI용 텍스트", html:`
+      <p>주소에서 hub를 ingest로 바꾸면 폴더 구조와 파일 내용을 텍스트 하나로 정리해 줘요. 그대로 복사해서 클로드나 챗GPT에 붙여 넣고 질문하면 돼요. 예상 토큰 수도 함께 보여 줘요.</p>`},
+    {h:"GitMCP — 클로드에 연결", html:`
+      <p>github.com을 gitmcp.io로 바꾼 주소를 클로드 같은 AI 도구에 MCP 서버로 추가하면, AI가 그 레포의 최신 문서와 코드를 직접 보고 답해요. 무료·오픈소스(Apache-2.0)이고 따로 설치나 가입이 필요 없어요.</p>`},
+    {h:"Repomix — 레포를 파일 하나로", html:`
+      <p>터미널에서 <code class="i">npx repomix --remote owner/repo</code> 한 줄이면 레포 전체가 <code class="i">repomix-output.xml</code> 파일 하나로 묶여요. 내 프로젝트 폴더에서 <code class="i">npx repomix</code>만 쳐도 돼요. MIT 라이선스예요.</p>`},
+    {h:"주의할 점", html:`
+      <ul><li>공개 레포 기준이에요. 회사 코드 같은 비공개 레포는 외부 서비스에 넣지 마세요.</li>
+      <li>큰 레포는 텍스트가 너무 길어 AI 입력 한도를 넘을 수 있어요. 필요한 폴더만 골라 쓰세요.</li></ul>`}
+  ],
+  sources:["cognition.com/blog/deepwiki","github.com/ahmedkhaleel2004/gitdiagram","github.com/coderamp-labs/gitingest","github.com/idosal/git-mcp","github.com/yamadashy/repomix"]
+},
+
+{
+  id:"google-free-ai-5", hot:true, isNew:false,
   title:"구글 무료 AI 툴 5개",
   tools:["Google","Gemini"], topics:["무료 AI","구글"],
   excerpt:"Gemini Notebook · AI Studio · Stitch · Pomelli · Antigravity. 구글이 무료로 풀어 둔 AI 툴 5개와 바로 들어가는 링크.",
