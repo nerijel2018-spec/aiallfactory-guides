@@ -152,7 +152,67 @@ const IG = "https://www.instagram.com/ai.allfactory/";
 /* ---------- 가이드 데이터 ---------- */
 const GUIDES = [
 {
-  id:"github-repo-tools-5", hot:true, isNew:true,
+  id:"claude-code-free-ollama", hot:true, isNew:true,
+  title:"클로드 코드 요금 0원으로 쓰기 (Ollama)",
+  tools:["Claude Code","Ollama"], topics:["무료","클로드 코드"],
+  excerpt:"ollama launch claude 한 줄로 내 컴퓨터의 무료 모델에 클로드 코드를 연결하는 법. 모델 고르기와 64K 문맥 설정까지.",
+  date:"2026-11-30", min:4, keyword:"무료",
+  intro:"<b>클로드 코드, 꼭 유료 모델로만 돌려야 할까요?</b> <u>Ollama를 쓰면 내 컴퓨터에 받은 무료 모델로 클로드 코드를 그대로 켤 수 있어요.</u> 2026년 11월 30일에 Ollama 공식 문서와 요금 페이지로 확인했어요. 내 컴퓨터에서 돌리는 로컬 모델은 무제한 무료이고, Ollama 클라우드 모델은 쓴 만큼 요금이 나가요.",
+  prompt:{title:"복사해서 쓰는 명령어", text:"# 1. Ollama 설치 (ollama.com/download, v0.15 이상)\n# 2. 모델 받기 (예: 도구를 지원하는 모델)\nollama pull qwen3.5\n# 3. 클로드 코드 실행\nollama launch claude"},
+  sections:[
+    {h:"한눈에 보기", html:`
+      <table class="tbl"><tr><th>단계</th><th>할 일</th></tr>
+      <tr><td>1</td><td>Ollama 설치 (v0.15 이상)</td></tr>
+      <tr><td>2</td><td>도구(tools)를 지원하는 로컬 모델 받기</td></tr>
+      <tr><td>3</td><td><code class="i">ollama launch claude</code> 실행 → 모델 선택</td></tr>
+      <tr><td>4</td><td>문맥 길이(context length) 64K 이상으로 설정</td></tr></table>`},
+    {h:"왜 0원인가요?", html:`
+      <p>Ollama 요금 페이지에 따르면 내 컴퓨터에서 모델을 돌리는 건 무제한이에요. 클로드 코드가 Anthropic 서버 대신 내 컴퓨터의 모델에 연결되니까 API 요금이 나가지 않아요. 단, <b>Ollama 클라우드 모델(:cloud)은 토큰당 요금</b>이 나가요.</p>`},
+    {h:"설정 파일이 필요 없어요", html:`
+      <p><code class="i">ollama launch</code>는 환경 변수나 설정 파일 없이 클로드 코드를 바로 실행해 줘요(Ollama 공식 블로그). 실행하면 모델을 고르는 목록이 나와요.</p>`},
+    {h:"꿀팁: 모델 고르기와 64K", html:`
+      <ul><li>모델은 <b>도구(tools)를 지원</b>해야 해요. Ollama 모델 검색에서 tools 필터를 켜고 고르세요.</li>
+      <li>컴퓨터 사양이 낮으면 작은 모델부터 돌려 보고, 느리지 않으면 큰 모델로 올리세요.</li>
+      <li>공식 문서 권장: 로컬 모델은 <b>문맥 길이 64K 이상</b>으로 설정하세요. 큰 레포일수록 중요해요.</li></ul>`},
+    {h:"주의할 점", html:`
+      <ul><li>무료 로컬 모델은 클로드 최신 모델보다 성능이 낮을 수 있어요. 간단한 작업부터 맡겨 보세요.</li>
+      <li>코드가 내 컴퓨터 밖으로 나가지 않는 대신, 그래픽카드·메모리 사양에 따라 속도가 크게 달라져요.</li></ul>`}
+  ],
+  sources:["docs.ollama.com/integrations/claude-code","ollama.com/blog/launch","ollama.com/pricing"]
+},
+{
+  id:"tradingagents-ai-research", hot:true, isNew:false,
+  title:"AI 투자 리서치팀 TradingAgents 1.0",
+  tools:["TradingAgents","Ollama"], topics:["투자 리서치","에이전트"],
+  excerpt:"깃허브 별 12만 개 오픈소스. 메인 AI가 계획하고 기업·거시·퀀트·리스크 AI 4명이 나눠 분석. 실제 매매는 하지 않아요.",
+  date:"2026-11-30", min:5, keyword:"리서치",
+  intro:"<b>증권사 리서치팀을 AI로 만든 오픈소스, TradingAgents가 11월 25일 1.0으로 나왔어요.</b> <u>질문 하나에 메인 AI가 계획을 세우고 전문 AI 4명에게 나눠 맡긴 뒤, 숫자마다 출처를 달아 답해요.</u> 2026년 11월 30일 깃허브 공식 페이지 기준(별 124.2k, Apache-2.0)이에요. <b>투자 조언이 아니고, 실제 매매 기능도 없어요.</b> 공부용·모의투자용으로만 쓰세요.",
+  prompt:{title:"설치와 첫 실행", text:"# 설치 (둘 중 하나)\nnpm i -g @tauric/tradingagents\n# 또는 curl -fsSL https://tauric.ai/tradingagents/install.sh | sh\n\n# 실행\ntradingagents\n\n# 첫 질문 예시\nNVDA는 동종 업계 대비 비싼가요? 출처와 함께 설명해 줘"},
+  sections:[
+    {h:"AI 팀 구성", html:`
+      <table class="tbl"><tr><th>담당</th><th>보는 것</th></tr>
+      <tr><td>메인 AI</td><td>질문을 보고 계획을 세우고, 결과를 종합</td></tr>
+      <tr><td>Equity Research</td><td>재무제표·공시·추정치·밸류에이션·뉴스</td></tr>
+      <tr><td>Macro Strategy</td><td>성장·물가·금리·수익률 곡선·섹터</td></tr>
+      <tr><td>Quant Research</td><td>수익률·변동성·낙폭·상관관계·기술 지표</td></tr>
+      <tr><td>Risk Analysis</td><td>포지션이 손실 날 수 있는 이유와 조기 신호</td></tr></table>`},
+    {h:"모델과 키", html:`
+      <ul><li>Tauric API 키(데이터 포함), ChatGPT 플랜, OpenAI·Anthropic·Google·DeepSeek·OpenRouter 키 중 하나로 연결해요.</li>
+      <li>vLLM·Ollama 같은 OpenAI 호환 서버로 내 컴퓨터 모델도 쓸 수 있어요(docs/models.md).</li>
+      <li>다른 모델을 써도 재무제표·공시·뉴스 데이터는 Tauric 키로 받아요.</li></ul>`},
+    {h:"쓰는 법", html:`
+      <ul><li>질문을 입력하고 Enter. 답의 모든 숫자에 출처 번호가 붙고, 끝에 출처 목록이 나와요.</li>
+      <li>Shift+Tab: 계획 모드(먼저 리서치 계획을 보여 줌)</li>
+      <li>/export: 마지막 답을 PDF 보고서로 저장</li></ul>`},
+    {h:"꼭 지킬 것", html:`
+      <ul><li>README에 '리서치하고 답할 뿐 매매는 하지 않는다'고 적혀 있어요.</li>
+      <li>결과는 참고용이에요. 실제 돈으로 바로 매매하지 말고 모의투자로만 검증하세요.</li>
+      <li>투자 판단과 책임은 본인에게 있어요.</li></ul>`}
+  ],
+  sources:["github.com/TauricResearch/TradingAgents","github.com/TauricResearch/TradingAgents/blob/main/docs/models.md","arxiv.org/abs/2412.20138"]
+},
+{
+  id:"github-repo-tools-5", hot:true, isNew:false,
   title:"깃허브 레포 한눈에 보는 툴 5개",
   tools:["GitHub","Claude"], topics:["깃허브","레포 분석"],
   excerpt:"DeepWiki · GitDiagram · Gitingest · GitMCP · Repomix. 주소 한 단어만 바꾸면 남의 레포 구조를 바로 파악하는 무료 툴 5개.",
