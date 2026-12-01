@@ -152,6 +152,42 @@ const IG = "https://www.instagram.com/ai.allfactory/";
 /* ---------- 가이드 데이터 ---------- */
 const GUIDES = [
 {
+  id:"resume-review-panel", hot:true, isNew:false,
+  title:"AI 이력서 심사단 스킬 (CV Boutique Agency)",
+  tools:["Claude Code","Claude"], topics:["이력서","취업"],
+  excerpt:"이력서를 넣으면 AI 심사위원 8명이 각자 채점하고, 종합 8.5점을 넘을 때까지 다듬어 워드 파일로 줘요. 무료(MIT).",
+  date:"2026-12-02", min:5, keyword:"이력서",
+  intro:"<b>CV Boutique Agency는 클로드 코드에 설치하는 무료 이력서 스킬(MIT 라이선스)이에요.</b> <u>심사위원 8명이 각자 점수를 매기고, 고칠 목록을 준 뒤 종합 8.5점 이상·치명적 문제 0개·내가 OK할 때까지 다듬어요.</u> 2026년 12월 2일 깃허브 README 기준이에요. 근거 없는 수치나 부풀린 경력은 걸러 주지만, <b>최종 확인은 꼭 본인이 하세요.</b>",
+  prompt:{title:"설치와 첫 실행 (클로드 코드)", text:"# 클로드 코드 안에서 입력\n/plugin marketplace add stevesolun/CV_Boutique_Agency\n/plugin install boutique-resume-agency@cv-boutique-agency\n\n# 워드(.docx)로 받으려면 한 번만\npython -m pip install python-docx\n\n# 첫 요청 예시 (이력서를 붙여 넣고)\ncritique my resume\n# 언어를 물으면 Korean, 질문 줄이려면 fast mode"},
+  sections:[
+    {h:"심사위원 8명", html:`
+      <table class="tbl"><tr><th>심사위원</th><th>역할</th></tr>
+      <tr><td>AI veteran</td><td>AI 전문가 관점</td></tr>
+      <tr><td>HR / recruiter</td><td>인사 담당자 관점</td></tr>
+      <tr><td>Founder</td><td>창업자 관점</td></tr>
+      <tr><td>Business operator</td><td>경영자 관점</td></tr>
+      <tr><td>Devil's advocate</td><td>일부러 반대하며 약점 찾기</td></tr>
+      <tr><td>Creative reframer</td><td>다르게 표현하는 아이디어</td></tr>
+      <tr><td>QC lead</td><td>품질 검수</td></tr>
+      <tr><td>Hallucination detector</td><td>근거 없는 주장·수치 잡기</td></tr></table>
+      <p>업계를 알려 주면 업계 전문가, 영어가 아니면 언어 전문가, 대기업 지원이면 ATS 전문가가 추가돼요.</p>`},
+    {h:"터미널 없이 클로드 웹에서 쓰기", html:`
+      <ul><li>claude.ai → 프로젝트 → 새 프로젝트 만들기</li>
+      <li>프로젝트 지침에 깃허브의 <code>boutique-resume-agency/skills/boutique-resume-agency/SKILL.md</code> 내용을 통째로 붙여 넣기</li>
+      <li><code>references</code> 폴더의 templates.md, scoring_rubric.md, example_flows.md, memory_progress_spec.md를 프로젝트 파일로 올리기</li>
+      <li>대화에서 이력서를 붙여 넣고 <code>critique my resume</code>. 웹에서는 워드 자동 저장이 안 되니 "Format the final resume for copy-paste into Microsoft Word"라고 하면 복사용 정리본을 줘요.</li></ul>`},
+    {h:"한국어 이력서 넣는 법", html:`
+      <ul><li>시작할 때 언어를 물으면 Korean(한국어)이라고 답하세요. 영어가 아니면 언어 전문가가 심사단에 들어와요.</li>
+      <li>지원 업계·직무·경력 연차를 같이 알려 주면 맞는 전문가가 붙어요.</li>
+      <li>공고에 맞추려면 <code>tailor my resume for this JD:</code> 뒤에 채용 공고를 붙여 넣으세요.</li></ul>`},
+    {h:"워드 파일로 받기", html:`
+      <ul><li>클로드 코드에서는 점수가 8.5를 넘고 내가 OK하면 <code>workspace/outputs/</code>에 .docx가 저장돼요.</li>
+      <li>직접 요청: <code>Export the final resume to DOCX.</code></li>
+      <li>오류가 나면 <code>python -m pip install python-docx</code>를 다시 실행하세요.</li></ul>`}
+  ],
+  sources:["github.com/stevesolun/CV_Boutique_Agency"]
+},
+{
   id:"claude-code-free-ollama", hot:true, isNew:true,
   title:"클로드 코드 요금 0원으로 쓰기 (Ollama)",
   tools:["Claude Code","Ollama"], topics:["무료","클로드 코드"],
