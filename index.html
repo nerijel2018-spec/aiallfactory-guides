@@ -152,6 +152,35 @@ const IG = "https://www.instagram.com/ai.allfactory/";
 /* ---------- 가이드 데이터 ---------- */
 const GUIDES = [
 {
+  id:"design-skills-5", hot:true, isNew:false,
+  title:"클로드 사이트 AI 티 지우는 디자인 스킬 5개 (2탄)",
+  tools:["Claude Code"], topics:["스킬·MCP","디자인"],
+  excerpt:"Taste Skill, 에밀 스킬, LottieFiles 모션 디자인, Vercel 웹 디자인 가이드라인, 앤트로픽 Design 플러그인. 설치 명령어와 첫 프롬프트.",
+  date:"2026-12-02", min:5, keyword:"디자인",
+  intro:"<b>1탄(frontend-design · UI UX Pro Max · Impeccable)에 이어, 디자인을 한 단계 더 다듬는 스킬 5개예요.</b> <u>색·글꼴 고르기, 애니메이션, 움직임 타이밍, 접근성 검사, 디자인 피드백까지 나눠 맡겨요.</u> 2026년 12월 2일 각 깃허브 페이지 기준이에요. 스킬은 남이 만든 코드라 설치 전에 README를 한 번 읽어 보세요.",
+  prompt:{title:"설치 후 첫 프롬프트", text:"<mark>[내 서비스 한 줄 설명]</mark> 랜딩 페이지를 만들어 줘.\n테이스트 스킬로 업종에 맞는 색과 글꼴을 먼저 정하고,\n애니메이션은 에밀 스킬 규칙대로 넣어 줘.\n다 만들면 web-design-guidelines로 검사하고, 문제를 고쳐 줘."},
+  sections:[
+    {h:"5개 한눈에", html:`
+      <table class="tbl"><tr><th>스킬</th><th>하는 일</th></tr>
+      <tr><td>Taste Skill</td><td>업종에 맞는 팔레트·구글 폰트를 고르고, 헤드리스 크롬으로 화면 크기 5개에서 직접 검사 (MIT, Node 22+·크롬 필요)</td></tr>
+      <tr><td>Emil Kowalski skills</td><td>Vercel·Linear 출신 디자이너의 애니메이션 규칙. 등장에는 ease-out 같은 실수를 잡아 줌 (MIT)</td></tr>
+      <tr><td>LottieFiles motion-design</td><td>코드 전에 타이밍·이징·순서부터 정하는 모션 원칙, 디즈니 12원칙 UI판 (MIT)</td></tr>
+      <tr><td>Vercel web-design-guidelines</td><td>접근성·포커스·폼·애니메이션·타이포 등 100개 넘는 규칙으로 UI 코드 검사</td></tr>
+      <tr><td>Anthropic Design 플러그인</td><td>/critique 디자인 피드백, /ux-copy 문구, /accessibility 접근성 검사</td></tr></table>`},
+    {h:"설치 명령어", html:`
+      <ul><li><b>Taste Skill</b>: <code>npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"</code></li>
+      <li><b>에밀 스킬</b> (클로드 코드 안에서): <code>/plugin marketplace add emilkowalski/skills</code> → <code>/plugin install emil@emilkowalski</code></li>
+      <li><b>모션 디자인</b>: <code>npx skills add LottieFiles/motion-design-skill</code></li>
+      <li><b>Vercel 가이드라인</b>: <code>npx skills add vercel-labs/agent-skills --skill web-design-guidelines</code></li>
+      <li><b>Design 플러그인</b>: <code>claude plugin marketplace add anthropics/knowledge-work-plugins</code> → <code>claude plugin install design@knowledge-work-plugins</code></li></ul>`},
+    {h:"이렇게 나눠 쓰세요", html:`
+      <ul><li>처음 만들 때: Taste Skill</li>
+      <li>움직임 넣을 때: 모션 디자인으로 방향 → 에밀 스킬로 다듬기</li>
+      <li>다 만든 뒤: Vercel 가이드라인 검사 → /critique로 피드백</li></ul>`}
+  ],
+  sources:["github.com/Leonxlnx/taste-skill","github.com/emilkowalski/skills","github.com/LottieFiles/motion-design-skill","github.com/vercel-labs/agent-skills","github.com/anthropics/knowledge-work-plugins/tree/main/design"]
+},
+{
   id:"resume-review-panel", hot:true, isNew:true,
   title:"AI 이력서 심사단 스킬 (CV Boutique Agency)",
   tools:["Claude Code","Claude"], topics:["이력서","취업"],
