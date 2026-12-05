@@ -152,6 +152,35 @@ const IG = "https://www.instagram.com/ai.allfactory/";
 /* ---------- 가이드 데이터 ---------- */
 const GUIDES = [
 {
+  id:"first-line-prompts", hot:true, isNew:false,
+  title:"클로드 답이 달라지는 첫 줄 프롬프트 10개",
+  tools:["Claude"], topics:["프롬프트","업무"],
+  excerpt:"역할·이유·행동·예시·형식·자료 위치·근거·쉬운 말·단계별 생각·스스로 검토. 앤트로픽 공식 프롬프트 가이드 원칙으로 만든 첫 줄 10개.",
+  date:"2026-12-06", min:3, keyword:"아무 댓글",
+  intro:"<b>질문 맨 앞에 한 줄만 붙여도 클로드 답이 달라져요.</b> <u>앤트로픽 공식 문서 'Prompting best practices'에 나온 원칙(명확하게, 이유와 맥락, 예시, 역할, 형식, 긴 자료는 위에·질문은 끝에, 근거 인용, 하지 말라 대신 할 것, 스스로 점검)</u>을 바로 쓰는 문장으로 바꿨어요. 대괄호 부분만 내 상황으로 바꿔 쓰세요.",
+  prompt:{title:"한 번에 묶어 쓰는 예시", text:"너는 <mark>[10년 차 마케터]</mark>야.\n이건 <mark>[사장님 보고용]</mark>이라 3줄 요약부터 필요해.\n아래 예시처럼, 표로 정리하고 결론은 마지막 한 줄로 써 줘.\n다 쓰고 틀린 데 없는지 스스로 검토해 줘."},
+  sections:[
+    {h:"첫 줄 10개", html:`
+      <table class="tbl"><tr><th>원칙</th><th>바로 쓰는 첫 줄</th></tr>
+      <tr><td>1. 역할</td><td>너는 <mark>[10년 차 마케터]</mark>야. 내 글을 고객 눈으로 봐 줘.</td></tr>
+      <tr><td>2. 이유</td><td><mark>[사장님 보고용]</mark>이라 3줄 요약부터 필요해.</td></tr>
+      <tr><td>3. 행동</td><td>제안만 하지 말고 바로 고쳐서 보여 줘.</td></tr>
+      <tr><td>4. 예시</td><td>아래 예시 3개처럼 같은 말투로 써 줘.</td></tr>
+      <tr><td>5. 형식</td><td>표로 정리하고 결론은 마지막 한 줄로 써 줘.</td></tr>
+      <tr><td>6. 자료 위치</td><td>자료는 위에 붙였어. 맨 끝 질문에만 답해 줘.</td></tr>
+      <tr><td>7. 근거</td><td>답하기 전에 자료에서 근거 문장부터 뽑아 줘.</td></tr>
+      <tr><td>8. 쉬운 말</td><td>'어렵게 쓰지 마' 대신 → 중학생도 이해하게 써 줘.</td></tr>
+      <tr><td>9. 생각</td><td>단계별로 생각한 다음, 답만 정리해 줘.</td></tr>
+      <tr><td>10. 검토</td><td>다 쓰고 나서 틀린 데 없는지 스스로 검토해 줘.</td></tr></table>`},
+    {h:"이렇게 고르세요", html:`
+      <ul><li>답이 너무 일반적일 때: 1번(역할) + 2번(이유)</li>
+      <li>원하는 모양이 안 나올 때: 4번(예시) + 5번(형식)</li>
+      <li>긴 문서를 줄 때: 6번(자료 위치) + 7번(근거)</li>
+      <li>중요한 글일 때: 마지막에 10번(검토)</li></ul>`}
+  ],
+  sources:["platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"]
+},
+{
   id:"design-skills-5", hot:true, isNew:false,
   title:"클로드 사이트 AI 티 지우는 디자인 스킬 5개 (2탄)",
   tools:["Claude Code"], topics:["스킬·MCP","디자인"],
