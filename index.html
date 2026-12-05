@@ -152,6 +152,28 @@ const IG = "https://www.instagram.com/ai.allfactory/";
 /* ---------- 가이드 데이터 ---------- */
 const GUIDES = [
 {
+  id:"chatgpt-memory", hot:true, isNew:true,
+  title:"ChatGPT가 나를 기억하게 만드는 메모리 세팅 프롬프트 3종",
+  tools:["ChatGPT"], topics:["프롬프트","업무"],
+  excerpt:"매번 '나는 ○○이고…' 다시 설명하지 마세요. 메모리 켜기 → 기억시키기 → 확인·수정까지, 복붙하는 프롬프트 3종.",
+  date:"2026-12-06", min:2, keyword:"메모리",
+  intro:"<b>ChatGPT는 메모리를 켜 두면 내 직업·말투·관심사를 다음 대화에서도 기억해요.</b> <u>설정에서 메모리를 켜고, 아래 프롬프트로 기억시킨 뒤, 무엇을 기억하는지 확인하고 고치면 끝이에요.</u> 대괄호 부분만 내 상황으로 바꿔 쓰세요.",
+  prompt:{title:"① 기억시키기", text:"앞으로 이걸 기억해줘: 나는 <mark>[직업/학년]</mark>이고, 주로 <mark>[하는 일]</mark>을 해.\n답변은 <mark>[짧고 쉽게 / 표로 / 예시 포함]</mark> 해주고, 관심사는 <mark>[관심사]</mark>야."},
+  sections:[
+    {h:"3단계로 끝", html:`<ol>
+      <li><b>메모리 켜기</b>: 설정 › 개인 맞춤 설정 › 메모리 (앱 버전마다 메뉴 이름이 조금 달라요)</li>
+      <li><b>기억시키기</b>: 위 ① 프롬프트를 내 정보로 바꿔서 보내기</li>
+      <li><b>확인·수정</b>: 아래 ②·③ 프롬프트로 점검</li></ol>`},
+    {h:"② 확인 · ③ 고치기/지우기", html:`
+      <table class="tbl"><tr><th>하고 싶은 것</th><th>바로 쓰는 문장</th></tr>
+      <tr><td>② 확인</td><td>네가 지금 나에 대해 기억하고 있는 내용을 목록으로 보여줘.</td></tr>
+      <tr><td>③ 지우기</td><td><mark>[항목]</mark>은 이제 잊어줘.</td></tr>
+      <tr><td>③ 바꾸기</td><td><mark>[항목]</mark>을 <mark>[새 내용]</mark>으로 바꿔서 기억해줘.</td></tr></table>
+      <div class="note">비밀번호, 주민번호, 계좌처럼 민감한 정보는 기억시키지 마세요. 기억하지 않길 원하는 대화는 '임시 채팅'을 쓰면 돼요.</div>`}
+  ],
+  sources:["help.openai.com (Memory FAQ)"]
+},
+{
   id:"first-line-prompts", hot:true, isNew:false,
   title:"클로드 답이 달라지는 첫 줄 프롬프트 10개",
   tools:["Claude"], topics:["프롬프트","업무"],
