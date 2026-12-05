@@ -152,6 +152,25 @@ const IG = "https://www.instagram.com/ai.allfactory/";
 /* ---------- 가이드 데이터 ---------- */
 const GUIDES = [
 {
+  id:"meeting-notes-30s", hot:true, isNew:true,
+  title:"회의록 30초 컷: 녹음 → 텍스트 → AI 정리 프롬프트",
+  tools:["ChatGPT","Claude"], topics:["업무","자동화"],
+  excerpt:"회의 녹음을 텍스트로 바꾸고, 결정사항·할 일·담당자·마감일 표로 정리하는 복붙 프롬프트와 팀 공유용 요약까지.",
+  date:"2026-12-06", min:2, keyword:"회의록",
+  intro:"<b>회의 1시간, 정리 1시간… 이제 30초면 끝나요.</b> <u>녹음을 텍스트로 바꾸고, 아래 프롬프트에 붙여 넣으면 할 일 표까지 나와요.</u>",
+  prompt:{title:"회의록 정리 프롬프트 (그대로 복붙)", text:"아래 회의 녹취록을 정리해줘.\n1) 결정된 사항\n2) 할 일 표 (할 일 | 담당자 | 마감일)\n3) 아직 결정되지 않은 이슈\n4) 다음 회의 안건\n녹취록에 없는 내용은 지어내지 말고 '미정'이라고 적어줘.\n\n<mark>[녹취록 붙여넣기]</mark>"},
+  sections:[
+    {h:"3단계로 끝", html:`<ol>
+      <li><b>녹음</b>: 휴대폰 녹음 앱으로 회의 녹음</li>
+      <li><b>텍스트 변환</b>: 녹음 앱의 텍스트 변환 기능이나 클로바노트 같은 앱 사용</li>
+      <li><b>AI 정리</b>: 위 프롬프트에 녹취록을 붙여 넣기</li></ol>`},
+    {h:"보너스: 팀원 공유용 한 줄", html:`
+      ${code("위 내용을 팀 메신저에 올릴 수 있게 5줄 이내로 요약해줘.")}
+      <div class="note">회사 기밀 회의는 사내 보안 규정부터 확인하세요. 녹음 전에 참석자 동의도 받아 두세요.</div>`}
+  ],
+  sources:[]
+},
+{
   id:"ai-compare-review", hot:true, isNew:true,
   title:"ChatGPT·Claude·Gemini 같은 질문 비교법 + 다른 AI로 검토시키는 프롬프트",
   tools:["ChatGPT","Claude","Gemini"], topics:["프롬프트","비교"],
