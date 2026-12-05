@@ -152,6 +152,26 @@ const IG = "https://www.instagram.com/ai.allfactory/";
 /* ---------- 가이드 데이터 ---------- */
 const GUIDES = [
 {
+  id:"ai-compare-review", hot:true, isNew:true,
+  title:"ChatGPT·Claude·Gemini 같은 질문 비교법 + 다른 AI로 검토시키는 프롬프트",
+  tools:["ChatGPT","Claude","Gemini"], topics:["프롬프트","비교"],
+  excerpt:"세 AI에 똑같은 질문을 넣고 비교하는 템플릿, 그리고 한 AI의 답을 다른 AI에게 검토시켜 실수를 줄이는 프롬프트.",
+  date:"2026-12-06", min:2, keyword:"1 / 2 / 3",
+  intro:"<b>AI마다 답하는 스타일이 달라요.</b> <u>같은 질문을 세 AI에 넣어 보고, 마음에 드는 답을 다른 AI에게 검토시키면 실수가 확 줄어요.</u> 대괄호 부분만 내 상황으로 바꿔 쓰세요.",
+  prompt:{title:"① 비교용 질문 템플릿 (세 AI에 똑같이)", text:"월급 <mark>[금액]</mark>, 고정지출 <mark>[금액]</mark>일 때 한 달 저축 계획을 표로 짜줘.\n비상금 · 적금 · 자유 지출 비율과 그렇게 나눈 이유를 같이 알려줘."},
+  sections:[
+    {h:"② 검토 프롬프트 (실수 줄이기)", html:`
+      ${code("아래는 다른 AI가 쓴 답변이야.\n1) 틀리거나 과장된 내용\n2) 빠진 내용\n3) 더 나은 대안\n을 찾아서 고친 버전으로 다시 써줘.\n[답변 붙여넣기]")}`},
+    {h:"비교할 때 보는 포인트", html:`<ul>
+      <li>형식: 표·목록으로 정리했는지</li>
+      <li>이유: 왜 그렇게 나눴는지 설명했는지</li>
+      <li>정확성: 숫자 계산이 맞는지 (합계가 월급과 맞는지)</li>
+      <li>내 상황 반영: 고정지출·목표를 제대로 썼는지</li></ul>
+      <div class="note">답변 스타일은 질문 방식과 모델 버전에 따라 달라져요. 돈 관련 결정은 꼭 내 상황에 맞게 판단하세요.</div>`}
+  ],
+  sources:[]
+},
+{
   id:"chatgpt-memory", hot:true, isNew:true,
   title:"ChatGPT가 나를 기억하게 만드는 메모리 세팅 프롬프트 3종",
   tools:["ChatGPT"], topics:["프롬프트","업무"],
