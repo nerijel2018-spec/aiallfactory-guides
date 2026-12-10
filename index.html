@@ -152,6 +152,61 @@ const IG = "https://www.instagram.com/ai.allfactory/";
 /* ---------- 가이드 데이터 ---------- */
 const GUIDES = [
 {
+  id:"ai-rank-2026-11", hot:true, isNew:true,
+  title:"11월 AI 사이트 순위: 클로드 떡상, 그록 하락 (그리고 용도별로 고르는 법)",
+  tools:["ChatGPT","Gemini","Claude","DeepSeek","Grok"], topics:["비교","트렌드"],
+  excerpt:"Similarweb 11월 전 세계 방문 순위로 본 생성형 AI 사이트 변화. 순위표와 함께, 방문 순위가 실력 순위가 아닌 이유와 용도별 추천(로비 의견).",
+  date:"2026-12-11", min:2, keyword:"순위",
+  intro:"<b>Similarweb이 발표한 11월 전 세계 사이트 방문 순위예요.</b> <u>방문 수 순위라서 성능이나 실력 순위는 아니에요.</u> 아래 용도별 정리는 로비 의견이니, 같은 질문을 직접 넣어 보고 고르세요.",
+  prompt:{title:"직접 비교해 보는 질문 (여러 AI에 똑같이 넣기)", text:"내 업무는 ○○이야. 이번 주에 해야 할 일 목록을 우선순위대로 정리하고, 각 일마다 AI로 줄일 수 있는 부분을 한 줄씩 알려줘."},
+  sections:[
+    {h:"전 세계 방문 순위 (10월 → 11월)", html:`
+      <p>· ChatGPT 5위 → 5위 (그대로)</p>
+      <p>· Gemini 15위 → 15위 (그대로)</p>
+      <p>· Claude 25위 → <b>22위 ▲3</b></p>
+      <p>· DeepSeek 85위 → 90위 ▼5</p>
+      <p>· Grok 149위 → 168위 ▼19</p>
+      <div class="note">전 세계 모든 웹사이트 중 순위예요. 앱 사용량은 들어가지 않을 수 있어요.</div>`},
+    {h:"용도별로 고르기 (로비 의견)", html:`
+      <p>· 글쓰기·긴 문서 정리 → Claude, ChatGPT</p>
+      <p>· 최신 정보 검색 → Gemini, ChatGPT</p>
+      <p>· 이미지 만들기 → ChatGPT, Gemini</p>
+      <p>· 코딩 → Claude, ChatGPT</p>
+      <p>· 구글 문서·지메일과 같이 쓰기 → Gemini</p>
+      <div class="note">툴마다 업데이트가 잦아서 결과가 금방 바뀌어요. 위 프롬프트를 무료판에 똑같이 넣어 보고 나한테 맞는 걸 고르는 게 제일 정확해요.</div>`},
+  ],
+  sources:["Similarweb 공식 X 게시물: 11월 2026 생성형 AI 사이트 전 세계 순위 (2026-12-10 확인)"]
+},
+{
+  id:"markitdown-convert", hot:true, isNew:true,
+  title:"회의 자료를 AI가 읽기 좋게: MS 무료 도구 MarkItDown 설치 한 줄 + 변환 한 줄",
+  tools:["MarkItDown","ChatGPT","Claude"], topics:["업무자동화","문서"],
+  excerpt:"PDF·워드·PPT·엑셀을 마크다운으로 바꾸는 마이크로소프트 무료 도구. 설치 명령, 변환 명령, 실제로 PPT를 바꿔 본 결과, 막히는 곳까지.",
+  date:"2026-12-10", min:3, keyword:"변환",
+  intro:"<b>릴스에 나온 화면은 MarkItDown 0.1.10을 직접 설치해서 PPT를 바꾼 결과 그대로예요.</b> <u>파이썬만 있으면 명령 두 줄이면 끝나요.</u> 바뀐 .md 파일을 ChatGPT나 클로드에 올리면 표와 제목 구조를 그대로 읽어요.",
+  prompt:{title:"설치 (한 번만)", text:"pip install 'markitdown[all]'"},
+  sections:[
+    {h:"변환 (파일마다)", html:`
+      ${code("markitdown 회의자료.pptx -o 회의자료.md")}
+      <p>· <b>회의자료.pptx</b> 자리에 내 파일 이름을 넣으세요. PDF·docx·xlsx도 똑같아요.</p>
+      <p>· 출력 없이 끝나면 같은 폴더에 <b>회의자료.md</b> 파일이 생겨요.</p>
+      <div class="note">윈도우 명령 프롬프트(cmd)에서 작은따옴표 때문에 오류가 나면 큰따옴표로 바꾸세요: pip install "markitdown[all]"</div>`},
+    {h:"직접 해 본 결과", html:`
+      <p>· 슬라이드 제목 → <b># 제목</b> (마크다운 제목)</p>
+      <p>· PPT 안의 표 → <b>| 칸 | 칸 |</b> 마크다운 표 그대로, 숫자도 그대로</p>
+      <p>· 슬라이드마다 <b>&lt;!-- Slide number: 1 --&gt;</b> 표시가 붙어서 몇 번째 장인지 알 수 있어요</p>`},
+    {h:"이렇게 AI한테 주세요", html:`
+      ${code("첨부한 회의자료.md를 읽고, 채널별 목표 대비 부족한 숫자를 표로 정리해줘.")}
+      <div class="note">마크다운은 일반 글자에 가까워서 AI가 표와 제목 구조를 읽기 쉬워요. 파일을 통째로 올리는 것보다 결과가 안정적인 경우가 많지만, 항상 더 낫다고 보장되진 않아요.</div>`},
+    {h:"막히는 곳", html:`
+      <p>· <b>파이썬 3.10 이상</b>이 필요해요. 명령창에서 python --version으로 확인하세요.</p>
+      <p>· 'markitdown'을 찾을 수 없다고 나오면 창을 닫았다 다시 열거나 python -m markitdown 파일 -o 결과.md로 실행해 보세요.</p>
+      <p>· 필요한 형식만 깔고 싶으면 pip install "markitdown[pdf,docx,pptx]"처럼 골라 설치할 수 있어요.</p>
+      <div class="note">출처를 모르는 파일은 변환 전에 조심하세요. 공식 README도 신뢰할 수 없는 입력은 주의하라고 안내해요.</div>`},
+  ],
+  sources:["github.com/microsoft/markitdown README (2026-12-10 확인: MIT 라이선스, 별 200.7k, Python 3.10~3.14)","MarkItDown 0.1.10 직접 설치·변환 테스트 2026-12-10"]
+},
+{
   id:"book-note-4-prompts", hot:false, isNew:true,
   title:"책 한 권을 그림 노트로 바꾸는 AI 명령어 4개 (복붙용)",
   tools:["ChatGPT","Claude","NotebookLM"], topics:["프롬프트","공부"],
