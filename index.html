@@ -152,6 +152,40 @@ const IG = "https://www.instagram.com/ai.allfactory/";
 /* ---------- 가이드 데이터 ---------- */
 const GUIDES = [
 {
+  id:"mcp-vs-api-drive", hot:true, isNew:true,
+  title:"MCP vs API 차이 + 클로드에 구글 드라이브 연결하는 순서 (개발 몰라도 OK)",
+  tools:["Claude","Google Drive","MCP"], topics:["기초개념","업무자동화"],
+  excerpt:"API는 서비스마다 다른 주문 창구, MCP는 AI 앱이 여러 서비스를 같은 방식으로 여는 공통 규칙. 클로드 커넥터로 구글 드라이브를 연결하는 순서와 바로 쓰는 프롬프트, 알아 둘 제한까지.",
+  date:"2026-12-13", min:3, keyword:"연결",
+  intro:"<b>영상에서 보여 드린 연결 순서를 그대로 정리했어요.</b> <u>메뉴 이름·위치는 앱 버전과 플랜에 따라 조금씩 다를 수 있어요.</u> 아래 순서는 Claude 공식 도움말 기준이에요.",
+  prompt:{title:"연결한 뒤 바로 써 보는 프롬프트", text:"첨부한 회의록에서 결정된 것과 할 일만 표로 정리해줘. 할 일에는 담당자와 마감일이 보이면 같이 적어줘."},
+  sections:[
+    {h:"한 줄 정리: API와 MCP", html:`
+      <p>· <b>API</b> = 프로그램이 서비스를 쓰는 <b>문(주문 창구)</b>. 서비스마다 주문서 양식이 달라요.</p>
+      <p>· <b>MCP</b>(Model Context Protocol) = AI 앱이 여러 서비스를 <b>같은 방식으로</b> 연결하는 공개 표준. 공식 문서는 'AI 앱을 위한 USB-C 포트'에 비유해요.</p>
+      <p>· 둘은 경쟁 관계가 아니에요. AI 앱 → (MCP) → MCP 서버 → (그 서비스의 API) → 서비스 순서로 같이 쓰여요.</p>
+      <div class="note">우리 같은 사용자는 MCP를 직접 만들 필요 없이, 클로드의 '커넥터' 버튼으로 연결하면 돼요.</div>`},
+    {h:"클로드 × 구글 드라이브 연결 순서", html:`
+      <p>① 클로드에서 <b>Customize → Connectors</b>로 들어가요.</p>
+      <p>② <b>+</b> 버튼을 누르고 목록에서 <b>Google Drive</b>를 골라 <b>Connect</b>를 눌러요.</p>
+      <p>③ 구글 계정으로 <b>로그인</b>하고 <b>권한을 허용</b>하면 연결 끝이에요.</p>
+      <div class="note">Team·Enterprise 플랜은 관리자(Owner)가 먼저 조직 설정에서 커넥터를 켜 줘야 해요. 켜진 뒤에도 각자 한 번씩 로그인해야 해요.</div>`},
+    {h:"대화에서 꺼내 쓰기", html:`
+      <p>· 채팅 입력창의 <b>+</b> → <b>Add from Google Drive</b> → 최근 문서를 고르거나 문서 링크를 붙여 넣어요.</p>
+      <p>· 프로젝트의 <b>Files</b>에도 드라이브 문서를 넣을 수 있어요. 단, <b>개인 프로젝트에서만</b> 가능해요(공유 프로젝트에서는 꺼져 있어요).</p>`},
+    {h:"알아 둘 점", html:`
+      <p>· 드라이브 문서는 <b>글자만</b> 읽어요. 문서 안에 넣은 이미지는 읽지 않아요.</p>
+      <p>· 드라이브 파일을 옮기거나 지우는 건 <b>클로드가 만든 파일</b>에만 할 수 있어요.</p>
+      <p>· 너무 긴 문서는 대화에 다 안 들어갈 수 있어요. 필요한 문서만 골라 넣는 게 좋아요.</p>
+      <div class="note">영상 속 채팅 장면은 예시 문서로 만든 '화면 예시'예요. 실제 답변은 문서 내용에 따라 달라져요.</div>`},
+  ],
+  sources:[
+    "MCP 공식 문서 — What is the Model Context Protocol (modelcontextprotocol.io/docs/getting-started/intro, 2026-12-10 확인)",
+    "Claude 도움말 — 커넥터 연결 (support.claude.com/en/articles/11176164, 2026-12-10 확인)",
+    "Claude 도움말 — Google Workspace 커넥터 (support.claude.com/en/articles/10166901, 2026-12-10 확인)"
+  ]
+},
+{
   id:"ai-rank-2026-11", hot:true, isNew:true,
   title:"11월 AI 사이트 순위: 클로드 떡상, 그록 하락 (그리고 용도별로 고르는 법)",
   tools:["ChatGPT","Gemini","Claude","DeepSeek","Grok"], topics:["비교","트렌드"],
