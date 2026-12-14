@@ -187,6 +187,32 @@ const IG = "https://www.instagram.com/ai.allfactory/";
 /* ---------- 가이드 데이터 ---------- */
 const GUIDES = [
 {
+  id:"ad-shot-5slots", hot:true, isNew:true,
+  title:"대충 찍은 사진 한 장 → 광고컷: 프롬프트 다섯 칸 공식",
+  tools:["ChatGPT","Higgsfield"], topics:["이미지","프롬프트"],
+  excerpt:"제품·배경·조명·카메라·분위기 다섯 칸만 채우면 책상 위 사진이 광고컷이 돼요. 복붙 템플릿과 예시 3개.",
+  date:"2026-12-15", min:2, keyword:"광고컷",
+  intro:"<b>로비 피규어 사진으로 직접 돌려 본 문장 그대로예요.</b> <u>사진을 첨부하고 아래 템플릿의 [ ] 칸만 바꿔 붙여 넣으세요.</u> 영상에서는 Higgsfield의 GPT Image 2.6으로 만들었고, ChatGPT 이미지 생성에서도 같은 방식으로 쓸 수 있어요. 결과는 매번 조금씩 달라요.",
+  prompt:{title:"광고컷 다섯 칸 템플릿", text:"Product: [사진 속 제품 이름], keep its exact shape, color and logo from the photo.\nBackground: [배경 하나만. 예: a single seamless warm beige backdrop, nothing else].\nLighting: [빛 방향. 예: soft key light from the upper left, gentle rim light behind, soft shadow on the floor].\nCamera: [렌즈·각도. 예: 85mm lens, eye-level, shallow depth of field, centered].\nMood: [한 단어. 예: premium]."},
+  sections:[
+    {h:"다섯 칸 쓰는 법", html:`
+      <p><b>① 제품</b> — "사진 속 그대로(keep its exact shape)"를 꼭 넣어야 모양이 안 바뀌어요.</p>
+      <p><b>② 배경</b> — 딱 하나만. 소품을 여러 개 쓰면 산만해져요.</p>
+      <p><b>③ 조명</b> — 빛이 오는 방향(왼쪽 위, 뒤쪽 테두리)까지 적어요.</p>
+      <p><b>④ 카메라</b> — 85mm는 제품을 자연스럽게, 35mm는 넓게. 눈높이·위에서 등 각도도.</p>
+      <p><b>⑤ 분위기</b> — premium, fresh, cozy 처럼 한 단어.</p>`},
+    {h:"예시 3개 (바꿔 쓰기)", html:`
+      ${code("Background: white marble table with soft morning window light. Mood: fresh")}
+      ${code("Background: dark slate stone surface, black backdrop. Lighting: single hard spotlight from above. Mood: luxury")}
+      ${code("Background: pastel pink seamless paper with a few soft shadows. Camera: top-down flat lay. Mood: cute")}`},
+    {h:"알아 두면 좋은 것", html:`
+      <p>· 영어로 쓰면 결과가 더 안정적이었어요. 한국어로 써도 동작해요.</p>
+      <p>· 실제 판매 제품은 글자·로고가 바뀌어 나올 수 있으니 꼭 원본과 비교하세요.</p>
+      <div class="note">영상 속 원본 사진도 AI로 만든 예시예요. 다른 브랜드 제품 사진이나 남의 사진은 권리 문제가 생길 수 있어요. 내 제품 사진으로 해 보세요.</div>`},
+  ],
+  sources:["Higgsfield GPT Image 2.6으로 직접 테스트 (2026-12-14)"]
+},
+{
   id:"vague-to-specific", hot:false, isNew:true,
   title:"\"대충 알아서 해줘\" 대신 3가지만 붙이세요 (구체적으로 시키는 템플릿)",
   tools:["ChatGPT","Claude","Gemini"], topics:["프롬프트","업무"],
