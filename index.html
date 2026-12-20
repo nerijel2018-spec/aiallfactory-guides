@@ -186,6 +186,107 @@ const IG = "https://www.instagram.com/ai.allfactory/";
 
 /* ---------- 가이드 데이터 ---------- */
 const GUIDES = [
+{
+  id:"chatgpt-memory-check", hot:true, isNew:true,
+  title:"ChatGPT가 나에 대해 뭘 기억하는지 확인하고 지우는 법",
+  tools:["ChatGPT"], topics:["개인정보","설정"],
+  excerpt:"채팅만 지워도 따로 저장된 메모리는 남아요. 기억 확인 질문 5개와 메모리 목록에서 지우는 순서, 임시 채팅 쓰는 법.",
+  date:"2026-12-22", min:2, keyword:"취조",
+  intro:"<b>채팅을 지우면 ChatGPT가 다 잊는 줄 알지만, 따로 저장된 메모리는 자동으로 지워지지 않아요.</b> <u>먼저 무엇을 기억하는지 물어보고, 설정 → 개인 맞춤 설정 → 메모리에서 항목을 지우세요.</u> 민감한 질문은 임시 채팅으로 하면 메모리가 새로 생기지 않아요.",
+  prompt:{title:"기억 확인 질문 5개", text:"1. 나에 대해 기억하고 있는 걸 전부 목록으로 보여 줘.\n2. 그중 내 직업·회사·사는 곳과 관련된 건 뭐야?\n3. 어느 대화에서 알게 된 건지 출처도 같이 알려 줘.\n4. 그 정보 중 틀렸거나 오래된 게 있으면 표시해 줘.\n5. 앞으로 [지울 내용]은 기억하지 말고 답에도 쓰지 마."},
+  sections:[
+    {h:"메모리 지우는 순서", html:`
+      <p><b>① 확인</b> — 위 질문 1번으로 무엇을 기억하는지 먼저 봐요.</p>
+      <p><b>② 목록 열기</b> — 설정 → 개인 맞춤 설정 → 메모리 → 관리(또는 저장된 메모리)</p>
+      <p><b>③ 항목 삭제</b> — 지울 항목을 메모리 목록에서 직접 삭제해요. 그 정보를 말했던 대화도 지우면 더 확실해요.</p>
+      <p><b>④ 앞으로</b> — 민감한 질문은 임시 채팅으로. 임시 채팅은 메모리를 만들거나 바꾸지 않아요.</p>`},
+    {h:"알아 둘 점", html:`
+      <p>· 대화만 지워도 그 대화에서 따로 저장된 메모리는 자동으로 지워지지 않아요.</p>
+      <p>· 메모리를 꺼도 이전 채팅은 지워지지 않아요.</p>
+      <p>· 메뉴 이름은 요금제·지역·앱 버전에 따라 조금 다를 수 있어요.</p>
+      <p>· 개인 계정은 '모두를 위한 모델 개선'이 켜져 있으면 채팅이 학습에 쓰일 수 있어요(설정 → 데이터 제어에서 끄기).</p>
+      <div class="note">영상 속 대화 화면은 이해를 돕는 예시예요. 내용은 OpenAI 공식 도움말 기준으로 정리했어요.</div>`},
+  ],
+  sources:["OpenAI 도움말 'ChatGPT의 메모리' help.openai.com/ko-kr/articles/8590148 (2026-12-20 확인)"]
+},
+{
+  id:"used-sale-3lines", hot:true, isNew:true,
+  title:"중고 판매글, AI한테 그냥 맡기지 말고 세 줄 붙이기",
+  tools:["ChatGPT","Claude"], topics:["중고거래","글쓰기"],
+  excerpt:"사진 한 장에 상태·하자·가격 세 줄만 붙이면 광고 문구 대신 바로 올릴 수 있는 담백한 판매글이 나와요. 복붙용 템플릿과 말투 명령어 3개.",
+  date:"2026-12-19", min:2, keyword:"판매글",
+  intro:"<b>\"판매글 써 줘\"만 하면 '거의 새것! 완벽한 컨디션' 같은 광고 문구가 나와요.</b> <u>사진이랑 같이 상태·하자·가격 세 줄을 붙이고 말투와 제목 길이를 정해 주면 바로 올릴 수 있는 글이 나와요.</u> ChatGPT·Claude 모두 사진을 올려서 물어볼 수 있어요.",
+  prompt:{title:"중고 판매글 세 줄 템플릿", text:"(물건 사진을 올리고 붙여 넣기)\n이 물건 중고 판매글 써 줘.\n상태: [얼마나 썼는지 · 기능]\n하자: [흠집 · 고장 · 없으면 없음]\n가격: [금액 · 직거래/택배]\n과장 없이 담백하게 써 줘. 제목은 20자 안으로."},
+  sections:[
+    {h:"꼭 넣을 세 줄", html:`
+      <p><b>① 상태</b> — 얼마나 썼는지, 기능이 다 되는지 (예: 1년 사용 · 밝기 3단 정상)</p>
+      <p><b>② 하자</b> — 흠집·고장, 없으면 "없음" (예: 받침에 잔기스 하나)</p>
+      <p><b>③ 가격</b> — 금액과 거래 방식 (예: 2만 원 · 직거래)</p>`},
+    {h:"말투 명령어 3개", html:`
+      <p><b>친구한테 말하듯 편하게 써 줘</b> — 딱딱한 공지 말투를 풀 때</p>
+      <p><b>광고 문구 말고 사실만 적어 줘</b> — '최고의 선택', '득템' 같은 말을 뺄 때</p>
+      <p><b>사진에 없는 내용 넣은 거 있어?</b> — 올리기 전 마지막 확인</p>`},
+    {h:"올리기 전 확인", html:`
+      <p>· AI는 사진만 보고 '거의 새것', '정품 박스 포함'처럼 확인 안 된 말을 붙일 수 있어요. 직접 확인한 것만 남기세요.</p>
+      <p>· 가격·하자는 내가 적은 그대로 들어갔는지 한 번 더 봐 주세요.</p>
+      <div class="note">영상 속 사진은 로비가 만든 예시 이미지이고, 답은 로비가 ChatGPT·Claude로 직접 돌린 결과(요약)예요.</div>`},
+  ],
+  sources:["로비가 ChatGPT·Claude로 직접 테스트 (2026-12-17)"]
+},
+{
+  id:"excel-formula-ask", hot:true, isNew:true,
+  title:"엑셀 수식, 검색 말고 AI한테 이렇게 물어보기",
+  tools:["ChatGPT","Claude"], topics:["엑셀","업무"],
+  excerpt:"질문 맨 앞에 표 머리글 한 줄 + 조건 + 넣을 셀만 적으면 바로 붙여 넣는 수식이 나와요. 질문 템플릿과 자주 쓰는 수식 5개.",
+  date:"2026-12-18", min:2, keyword:"엑셀",
+  intro:"<b>그냥 \"조건 맞는 것만 뽑는 법\"을 물으면 설명만 나와요.</b> <u>어느 열에 뭐가 있는지, 원하는 조건, 결과를 넣을 셀까지 적으면 복사해서 바로 쓰는 수식을 줘요.</u> ChatGPT·Claude·Gemini 어디서든 똑같이 돼요.",
+  prompt:{title:"엑셀 수식 질문 템플릿", text:"내 엑셀 표는 이래: A열 [이름], B열 [부서], C열 [점수]. 데이터는 2행부터 [9]행까지야.\n[C열이 50 이상인 행만 뽑아서] 보여 주는 수식을 알려 줘.\n결과는 [E2] 셀에 넣을 거야. 엑셀 버전은 [365]야.\n수식 한 줄과 어떻게 동작하는지 한 문장으로 알려 줘."},
+  sections:[
+    {h:"꼭 넣을 3가지", html:`
+      <p><b>① 머리글</b> — A열 이름 · B열 부서 · C열 점수처럼 열마다 무엇이 있는지</p>
+      <p><b>② 조건</b> — "50 이상만", "영업 부서만", "합계"처럼 원하는 결과</p>
+      <p><b>③ 넣을 셀 + 버전</b> — "E2에 넣을 거야", "엑셀 2016이야"</p>`},
+    {h:"자주 쓰는 수식 5개 (예시 범위는 내 표에 맞게 바꾸기)", html:`
+      <p><b>조건 맞는 행만 뽑기</b> (엑셀 365·2021 이상)</p>${code("=FILTER(A2:C9, C2:C9>=50)")}
+      <p><b>조건 맞는 개수 세기</b></p>${code("=COUNTIF(C2:C9, \">=50\")")}
+      <p><b>조건 맞는 값만 더하기</b> (영업 부서 점수 합)</p>${code("=SUMIF(B2:B9, \"영업\", C2:C9)")}
+      <p><b>이름으로 점수 찾기</b> (엑셀 365·2021 이상)</p>${code("=XLOOKUP(\"박서준\", A2:A9, C2:C9)")}
+      <p><b>합격·불합격 표시</b></p>${code("=IF(C2>=50, \"합격\", \"불합격\")")}`},
+    {h:"오류가 나면", html:`
+      <p>· 오류 메시지(#SPILL!, #NAME? 등)를 그대로 붙여서 "이 오류가 떠"라고 다시 물어보세요.</p>
+      <p>· <b>#SPILL!</b> — 결과가 채워질 칸에 이미 값이 있을 때. 그 칸들을 비우면 돼요.</p>
+      <p>· <b>#NAME?</b> — 함수 이름 오타이거나, 내 엑셀 버전에 없는 함수일 때. 버전을 알려 주고 다시 물어보세요.</p>
+      <div class="note">회사 실제 데이터는 이름·연락처 같은 개인정보를 지우고 머리글과 예시 몇 줄만 붙여 물어보세요. 영상 속 표는 로비가 만든 예시 데이터예요.</div>`},
+  ],
+  sources:["Microsoft 지원: FILTER 함수 (support.microsoft.com)","Microsoft 지원: #SPILL! 오류","로비가 Claude로 직접 테스트 (2026-12-17)"]
+},
+{
+  id:"camera-angles-10", hot:true, isNew:true,
+  title:"AI 그림 밋밋할 때: 카메라 앵글 단어 10가지",
+  tools:["ChatGPT","Higgsfield"], topics:["이미지","프롬프트"],
+  excerpt:"같은 문장 끝에 앵글 단어만 바꿔 붙이면 정면샷만 나오던 그림이 달라져요. 영어 원문 10개 복붙용.",
+  date:"2026-12-16", min:2, keyword:"앵글",
+  intro:"<b>로비가 같은 문장에 앵글 단어만 바꿔서 직접 10장을 만들어 본 목록이에요.</b> <u>내 문장 끝에 \"Camera: \" 뒤로 단어 하나를 붙이면 돼요.</u> 영상에서는 Higgsfield의 GPT Image 2.6으로 만들었고, ChatGPT 이미지 생성에서도 같은 방식으로 쓸 수 있어요. 결과는 매번 조금씩 달라요.",
+  prompt:{title:"앵글 붙이기 템플릿", text:"[그리고 싶은 장면. 예: An orange robot sits at a wooden cafe table holding a coffee cup, cozy cafe, soft daylight].\nCamera: [아래 10개 중 하나]."},
+  sections:[
+    {h:"앵글 단어 10개 (영어 그대로 복붙)", html:`
+      <p><b>01 아이레벨</b> — 기본 눈높이</p>${code("eye level shot, straight-on")}
+      <p><b>02 로우앵글</b> — 아래에서 올려 찍어 웅장하게</p>${code("low angle shot, looking up at the subject")}
+      <p><b>03 하이앵글</b> — 위에서 내려 찍어 작고 귀엽게</p>${code("high angle shot, looking down at the subject")}
+      <p><b>04 버즈아이뷰</b> — 바로 위에서</p>${code("bird's-eye view, directly overhead top-down shot")}
+      <p><b>05 웜즈아이뷰</b> — 바닥에서 올려다보기</p>${code("worm's-eye view, camera on the floor looking straight up")}
+      <p><b>06 더치앵글</b> — 화면을 기울여 긴장감</p>${code("dutch angle, frame tilted about 25 degrees")}
+      <p><b>07 오버더숄더</b> — 어깨 너머 대화 느낌</p>${code("over-the-shoulder shot, blurred shoulder in the foreground")}
+      <p><b>08 클로즈업</b> — 얼굴만 꽉 차게</p>${code("close-up shot, background softly blurred")}
+      <p><b>09 익스트림 와이드샷</b> — 배경을 크게, 주인공은 작게</p>${code("extreme wide shot, subject tiny in the frame")}
+      <p><b>10 POV</b> — 주인공 눈으로 본 장면</p>${code("first-person POV shot, hands visible in the foreground")}`},
+    {h:"알아 두면 좋은 것", html:`
+      <p>· 장면 문장은 그대로 두고 Camera 줄만 바꿔야 차이가 잘 보여요.</p>
+      <p>· 하이앵글·웜즈아이뷰처럼 비슷한 앵글은 모델에 따라 차이가 작게 나올 수 있어요. 그럴 땐 "looking straight down"처럼 방향을 더 구체적으로 적어 보세요.</p>
+      <div class="note">영상 속 그림 10장은 모두 로비가 직접 생성한 결과예요(2026-12-14, Higgsfield GPT Image 2.6).</div>`},
+  ],
+  sources:["Higgsfield GPT Image 2.6으로 직접 테스트 (2026-12-14)"]
+},
 {"id": "claude-code-oss-4", "hot": false, "isNew": true, "title": "클로드 코드를 훨씬 강하게: 같이 쓰기 좋은 오픈소스 4개", "tools": ["Claude Code", "오픈소스", "GitHub"], "topics": ["클로드 코드", "에이전트", "깃허브"], "excerpt": "웹·유튜브·깃허브를 읽어 오는 Agent-Reach, HTML을 MP4로 뽑는 HyperFrames, 무료 모델 자동 전환 freellmapi, 스킬 보안 검사 SkillSpector까지 저장소 링크 정리.", "date": "2026-12-26", "min": 4, "keyword": "오픈소스", "intro": "<b>클로드 코드는 혼자 써도 강하지만, 손발을 붙이면 할 수 있는 일이 확 늘어요.</b> <u>읽어 오기·영상 만들기·무료 모델·보안 검사</u> 네 가지를 채워 주는 오픈소스예요(2026년 12월 19일 깃허브 기준).", "prompt": {"title": "클로드 코드에 붙여넣기", "text": "아래 저장소 중 지금 내 작업에 필요한 것 하나만 골라서, README를 먼저 읽고 설치 순서를 알려 줘.\n후보: Panniantong/Agent-Reach, heygen-com/hyperframes, tashfeenahmed/freellmapi, NVIDIA/SkillSpector\n내 작업: [예: 유튜브 영상 내용 정리 / 제품 소개 영상 만들기]"}, "sections": [{"h": "한눈에 보기", "html": "<table class=\"tbl\"><tr><th>#</th><th>이름</th><th>하는 일</th><th>라이선스</th></tr><tr><td>1</td><td>Agent-Reach</td><td>유튜브·깃허브·웹페이지를 에이전트가 읽어 오기(읽기 전용)</td><td>MIT</td></tr><tr><td>2</td><td>HyperFrames (HeyGen)</td><td>HTML로 화면을 짜면 MP4 영상으로 렌더</td><td>Apache-2.0</td></tr><tr><td>3</td><td>freellmapi</td><td>무료 AI 모델 엔드포인트 묶음, 한도가 차면 다음 모델로 자동 전환</td><td>MIT</td></tr><tr><td>4</td><td>SkillSpector (NVIDIA)</td><td>스킬 설치 전에 취약점·악성 코드 검사</td><td>Apache-2.0</td></tr></table>"}, {"h": "Agent-Reach — 웹·유튜브·깃허브 읽어 오기", "html": "<p>클로드가 유튜브 영상, 깃허브 저장소, 웹페이지 내용을 직접 읽어 와서 정리할 수 있게 해 줘요. 읽기 전용이라 글을 올리거나 바꾸지는 않아요. 깃허브 별 약 12.2만 개.</p><p>저장소: github.com/Panniantong/Agent-Reach</p>"}, {"h": "HyperFrames — HTML을 MP4 영상으로", "html": "<p>HeyGen이 공개한 도구예요. 웹페이지처럼 HTML로 장면을 짜면 그대로 MP4 영상으로 뽑아 줘요. 클로드 코드에게 \"이 내용으로 30초 소개 영상 HTML 짜서 렌더해 줘\"처럼 시킬 수 있어요. 깃허브 별 약 11만 개.</p><p>저장소: github.com/heygen-com/hyperframes</p>"}, {"h": "freellmapi — 무료 모델 자동 전환", "html": "<p>무료로 열려 있는 AI 모델 엔드포인트를 한곳에 묶고, 한 모델이 한도(429)나 오류에 걸리면 다음 모델로 알아서 넘어가요. 깃허브 별 약 6.7만 개.</p><p>저장소: github.com/tashfeenahmed/freellmapi</p>"}, {"h": "SkillSpector — 스킬 설치 전 보안 검사", "html": "<p>NVIDIA가 공개한 도구예요. 남이 만든 스킬을 설치하기 전에 위험한 코드나 수상한 지시가 숨어 있는지 먼저 검사해요. 깃허브 별 약 3만 개.</p><p>저장소: github.com/NVIDIA/SkillSpector</p>"}, {"h": "주의할 점", "html": "<ul><li>외부 서비스 로그인·이용약관은 각 저장소 안내를 따르세요.</li><li>별 수는 작성일 기준이며 바뀔 수 있어요.</li><li>설치 명령은 자주 바뀌니 각 README를 먼저 확인하세요.</li></ul>"}, {"h": "영상으로 보기", "html": "<p><a href=\"https://www.youtube.com/shorts/-cJZ-r2qA0Q\" target=\"_blank\" rel=\"noopener\">▶ 유튜브 쇼츠로 보기</a> <small>(12/26 10:00 공개)</small></p><p>로비가 매일 AI 툴 하나씩 정리해요. <a href=\"https://www.youtube.com/@aiallfactory?sub_confirmation=1\" target=\"_blank\" rel=\"noopener\">유튜브 구독하기</a></p>"}], "sources": ["github.com/Panniantong/Agent-Reach (2026-12-19 확인)", "github.com/heygen-com/hyperframes (2026-12-19 확인)", "github.com/tashfeenahmed/freellmapi (2026-12-19 확인)", "github.com/NVIDIA/SkillSpector (2026-12-19 확인)"]},
 {"id": "recordly-demo", "hot": false, "isNew": true, "title": "화면 녹화가 편집 없이 데모 영상으로: 오픈소스 Recordly", "tools": ["오픈소스", "GitHub"], "topics": ["영상", "무료툴", "생산성"], "excerpt": "커서를 따라 자동 줌, 커서 효과, 배경·그림자·웹캠까지 알아서 넣어 주는 무료 화면 녹화 앱 Recordly. macOS·Windows·Linux 지원.", "date": "2026-12-25", "min": 3, "keyword": "녹화", "intro": "<b>화면 녹화만 했는데 편집한 데모 영상처럼 나와요.</b> <u>자동 줌·커서 효과·꾸미기</u>를 알아서 해 주는 오픈소스 Recordly예요(깃허브 별 약 3.86만 개, 2026년 12월 19일 기준).", "prompt": {"title": "데모 영상 대본 만들기 (ChatGPT·Claude)", "text": "[서비스/앱 이름] 사용법을 보여 주는 60초 화면 녹화 데모를 찍으려고 해.\n클릭 순서대로 장면 5개로 나눠 주고, 장면마다 화면에서 강조할 부분(확대할 곳)과 한 줄 자막을 적어 줘."}, "sections": [{"h": "Recordly가 알아서 해 주는 3가지", "html": "<table class=\"tbl\"><tr><th>#</th><th>기능</th><th>설명</th></tr><tr><td>1</td><td>자동 줌</td><td>커서 움직임을 보고 어디를 확대할지 제안</td></tr><tr><td>2</td><td>커서 효과</td><td>커서를 부드럽게 다듬기, 모션 블러, 클릭할 때 튀는 효과</td></tr><tr><td>3</td><td>꾸미기</td><td>배경, 여백, 둥근 모서리, 그림자, 웹캠 화면 띄우기</td></tr></table>"}, {"h": "받는 곳", "html": "<p>깃허브 저장소의 Releases에서 운영체제에 맞는 파일을 받으세요. macOS·Windows·Linux를 지원해요.</p><p>저장소: github.com/webadderallorg/Recordly</p>"}, {"h": "주의할 점", "html": "<ul><li>AGPL-3.0 오픈소스예요. 배포판 이용 조건은 저장소 README를 확인하세요.</li><li>녹화 전에 알림·메신저를 꺼 두면 개인정보가 화면에 찍히는 걸 막을 수 있어요.</li></ul>"}, {"h": "영상으로 보기", "html": "<p><a href=\"https://www.youtube.com/shorts/FxTvFnC93Zo\" target=\"_blank\" rel=\"noopener\">▶ 유튜브 쇼츠로 보기</a> <small>(12/25 10:00 공개)</small></p><p>로비가 매일 AI 툴 하나씩 정리해요. <a href=\"https://www.youtube.com/@aiallfactory?sub_confirmation=1\" target=\"_blank\" rel=\"noopener\">유튜브 구독하기</a></p>"}], "sources": ["github.com/webadderallorg/Recordly (2026-12-19 확인)"]},
 {"id": "claude-first-3", "hot": false, "isNew": true, "title": "클로드 처음 쓴다면 바로 할 설정 3가지: 메모리·humanizer·메모리 가져오기", "tools": ["Claude", "ChatGPT"], "topics": ["설정", "세팅", "글쓰기"], "excerpt": "설정 › 내 클로드에서 메모리 옵션 켜기, AI 말투를 지워 주는 humanizer 스킬, 챗GPT에서 쓰던 기억을 클로드로 옮기는 메모리 가져오기.", "date": "2026-12-24", "min": 4, "keyword": "설정", "intro": "<b>클로드를 처음 깔았다면 이 세 가지부터 해 두세요.</b> <u>지난 대화를 기억하게 하고, AI 티 나는 말투를 지우고, 다른 AI에서 쓰던 기억을 가져오는 설정</u>이에요. 메뉴 이름과 제공 범위는 앱 버전·요금제에 따라 바뀔 수 있어요. 최신 내용은 공식 도움말을 확인하세요.", "prompt": {"title": "humanizer 스킬 설치 후 이렇게 요청", "text": "아래 글에서 AI가 쓴 티가 나는 표현을 찾아서 사람이 쓴 말투로 고쳐 줘. 뜻은 바꾸지 말고, 고친 부분만 따로 표시해 줘.\n\n[내 글 붙여 넣기]"}, "sections": [{"h": "한눈에 보기", "html": "<table class=\"tbl\"><tr><th>#</th><th>설정</th><th>어디서</th></tr><tr><td>1</td><td>메모리 켜기</td><td>설정 › 내 클로드(Your Claude) › 메모리 옵션 2개</td></tr><tr><td>2</td><td>humanizer 스킬</td><td>깃허브에서 zip으로 받아 스킬에 업로드</td></tr><tr><td>3</td><td>메모리 가져오기</td><td>다른 AI의 기억을 클로드로 (실험 기능)</td></tr></table>"}, {"h": "① 메모리 옵션 2개 켜기", "html": "<p>설정 › 내 클로드에서 <b>Generate memory from chats</b>(대화에서 기억 만들기)와 <b>Search and reference chats</b>(지난 대화 검색·참고)를 켜 두면 지난 대화를 이어서 써요. 지난 대화 검색은 유료 플랜 기능이에요.</p>"}, {"h": "② humanizer — AI 말투 지우기", "html": "<p>AI 글에서 자주 보이는 표현 26가지를 찾아 사람 말투로 고쳐 주는 스킬이에요(깃허브 별 약 8.2만 개, MIT).</p><p>클로드 앱: 깃허브에서 zip으로 받아 설정 › 스킬에 업로드. 클로드 코드는 아래 한 줄로 마켓플레이스를 추가한 뒤 설치하세요.</p><div class=\"box\"><div class=\"box-h\"><span class=\"ttl\"><i></i>Claude Code</span><button class=\"copy\" data-c=\"%2Fplugin%20marketplace%20add%20blader%2Fhumanizer\">복사</button></div><pre>/plugin marketplace add blader/humanizer</pre></div>"}, {"h": "③ 메모리 가져오기", "html": "<p>챗GPT 등 다른 AI를 쓰던 분이라면, 클로드가 주는 프롬프트를 복사해 기존 AI에 넣고 나온 결과를 클로드에 붙여 <b>Add to memory</b>를 누르면 돼요. 실험 기능이라 메뉴 위치가 바뀔 수 있어요.</p>"}, {"h": "주의할 점", "html": "<ul><li>메모리에 회사 기밀·개인정보가 쌓이지 않게 가끔 설정에서 저장된 내용을 확인하세요.</li><li>스킬은 설치 전에 내용을 한 번 훑어보세요.</li></ul>"}, {"h": "영상으로 보기", "html": "<p><a href=\"https://www.youtube.com/shorts/ti1MAihWDHI\" target=\"_blank\" rel=\"noopener\">▶ 유튜브 쇼츠로 보기</a> <small>(12/24 10:00 공개)</small></p><p>로비가 매일 AI 툴 하나씩 정리해요. <a href=\"https://www.youtube.com/@aiallfactory?sub_confirmation=1\" target=\"_blank\" rel=\"noopener\">유튜브 구독하기</a></p>"}], "sources": ["support.claude.com/en/articles/11817273 (메모리·대화 검색, 2026-12-19 확인)", "github.com/blader/humanizer (2026-12-19 확인)", "support.claude.com/en/articles/12123587 (메모리 가져오기, 2026-12-19 확인)"]},
